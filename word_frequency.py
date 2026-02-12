@@ -49,3 +49,22 @@ def top_k_words_from_file(file_path: str | Path, k: int) -> list[tuple[str, int]
     ]
     counts = Counter(words)
     return counts.most_common(k)
+
+
+def search_word_in_file(file_path: str | Path, search_word: str) -> int:
+    """Search for a specific word in a text file and return its count.
+
+    The search is case-insensitive and uses the same word extraction
+    pattern as top_k_words_from_file.
+    """
+    path = Path(file_path)
+    if not path.exists():
+        raise FileNotFoundError(f"File not found: {path}")
+
+    text = path.read_text(encoding="utf-8")
+    words = [word.lower() for word in WORD_PATTERN.findall(text)]
+
+    search_word_lower = search_word.lower()
+    count = words.count(search_word_lower)
+
+    return count
